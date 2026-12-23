@@ -1,0 +1,6 @@
+git init
+git add .
+git commit -m "First version"
+git branch -M main
+git remote add origin https://github.com/shu-lang/zooplankton-morphometry.git
+git push -u origin main
