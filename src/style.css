@@ -1,0 +1,11 @@
+*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#17232b;font:14px system-ui,sans-serif}
+header,.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}header{padding:10px 16px;background:#fff;border-bottom:1px solid #c9d2d8}
+h1{font-size:17px;margin:0 auto 0 0}h2{font-size:14px;margin:0}
+button,select,input,.file{font:inherit;min-height:34px}button,.file{border:1px solid #c9d2d8;border-radius:5px;background:#fff;padding:6px 12px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}.primary{background:#0b6e69;border-color:#0b6e69;color:#fff}
+.file{position:relative}.file input{position:absolute;inset:0;opacity:0;width:100%}.file:focus-within{outline:3px solid #0b6e69}
+main{display:grid;grid-template-columns:300px 1fr;gap:16px;padding:16px}aside{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:6px;align-items:center}.row button{flex:1;display:flex;justify-content:space-between;text-align:left}.row .on{border:2px solid #0b6e69}
+b{font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}details label{display:block;margin-top:6px}details input{width:100%}
+section{min-width:0}.stage{height:68vh;overflow:auto;background:#dfe5e8;border-radius:6px;margin:8px 0}svg{display:block;cursor:crosshair}
+@media(max-width:760px){main{grid-template-columns:1fr}}
