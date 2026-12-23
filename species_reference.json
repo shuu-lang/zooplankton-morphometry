@@ -1,0 +1,10 @@
+[
+{"scientific_name":"Daphnia magna","authority":"Straus, 1820","group":"Cladocera"},
+{"scientific_name":"Bosmina longirostris","authority":"(O.F. Müller, 1776)","group":"Cladocera"},
+{"scientific_name":"Moina micrura","authority":"Kurz, 1875","group":"Cladocera"},
+{"scientific_name":"Mesocyclops leuckarti","authority":"(Claus, 1857)","group":"Copepoda"},
+{"scientific_name":"Thermocyclops crassus","authority":"(Fischer, 1853)","group":"Copepoda"},
+{"scientific_name":"Brachionus calyciflorus","authority":"Pallas, 1766","group":"Rotifera","biovolume_shape":"ellipsoid"},
+{"scientific_name":"Keratella cochlearis","authority":"(Gosse, 1851)","group":"Rotifera","biovolume_shape":"ellipsoid"},
+{"scientific_name":"Asplanchna priodonta","authority":"Gosse, 1850","group":"Rotifera","biovolume_shape":"ellipsoid"}
+]
