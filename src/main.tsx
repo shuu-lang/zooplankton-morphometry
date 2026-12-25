@@ -106,15 +106,19 @@ function App() {
     if (!scale) return setMsg("Set the calibration (µm/px) before exporting CSV.");
     const cols = [...params.map(q => ({ name: header(q), get: (i: Item) => value(q, i.shapes[q.id], scale) })),
       ...(rotifer ? [{ name: "biovolume_um3", get: volume }] : [])];
-    if (kind === "data") return download("measurements.csv", csv([
-      ["image_filename","group","species","calibration_um_per_px","qc_status","measurement_mode","notes",...cols.map(c => c.name),"biovolume_shape",...Object.keys(meta)],
-      ...items.map(i => [i.file.name, group, i.species, scale, i.qc, "manual", i.note, ...cols.map(c => c.get(i)?.toFixed(3)), rotifer ? shape : "", ...Object.values(meta)])]));
-    download("summary.csv", csv([["parameter","n","n_verified","mean","sd"], ...cols.map(c => {
+    // Mean, SD and n over every measured image that is not Excluded.
+    const stats = cols.map(c => {
       const used = items.filter(i => i.qc !== "Excluded" && c.get(i) != null), v = used.map(i => c.get(i)!);
       const n = v.length, mean = v.reduce((a, b) => a + b, 0) / n;
       const sd = Math.sqrt(v.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1));
-      return [c.name, n, used.filter(i => i.qc === "Verified").length, n ? mean.toFixed(3) : "", n > 1 ? sd.toFixed(3) : ""];
-    })]));
+      return { name: c.name, n, verified: used.filter(i => i.qc === "Verified").length, mean: n ? mean.toFixed(3) : "", sd: n > 1 ? sd.toFixed(3) : "" };
+    });
+    const foot = (label: string, key: "mean" | "sd" | "n") => [label, "", "", "", "", "", "", ...stats.map(x => x[key])];
+    if (kind === "data") return download("measurements.csv", csv([
+      ["image_filename","group","species","calibration_um_per_px","qc_status","measurement_mode","notes",...cols.map(c => c.name),"biovolume_shape",...Object.keys(meta)],
+      ...items.map(i => [i.file.name, group, i.species, scale, i.qc, "manual", i.note, ...cols.map(c => c.get(i)?.toFixed(3)), rotifer ? shape : "", ...Object.values(meta)]),
+      foot("MEAN", "mean"), foot("SD", "sd"), foot("N", "n")]));
+    download("summary.csv", csv([["parameter","n","n_verified","mean","sd"], ...stats.map(x => [x.name, x.n, x.verified, x.mean, x.sd])]));
   }
 
   const r = view ? Math.max(view.w, view.h) / 250 * 100 / zoom : 1;
